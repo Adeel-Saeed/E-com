@@ -1,0 +1,11 @@
+﻿@model List<Category>
+<select class="form-select my-3" name="cat_id">
+    <option hidden>Select Any Category</option>
+    @foreach (var category in Model)
+    {
+        <option value="@category.category_id" 
+        selected="@category.category_id== ViewBag.selectedCategoryId">
+        @category.category_name
+        </option>
+    }
+</select>

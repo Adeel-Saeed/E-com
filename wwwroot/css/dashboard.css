@@ -1,0 +1,184 @@
+        :root {
+            --header-bg: #212529;
+            --sidebar-text: #333;
+            --sidebar-bg: #fff;
+            --active-link-bg: #e9ecef;
+            --active-link-border: #007bff;
+            --main-heading-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        #container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: 50px 1fr 20px;
+            grid-template-areas:
+                "header header"
+                "sidebar main"
+                "footer footer";
+            height: 100vh;
+            transition: grid-template-columns 0.3s ease;
+        }
+        .sidebar-collapsed {
+            grid-template-columns: 0 1fr !important;
+        }
+
+        .sidebar-collapsed #sidebar {
+            width: 0;
+            overflow: hidden;
+        }
+
+        #header {
+            grid-area: header;
+            background-color: var(--header-bg);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            z-index: 20;
+        }
+     
+        #left-header-group {
+            display: flex;
+            align-items: center;
+        }
+
+        #shopping-cart-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-right: 10px; 
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            padding: 0; 
+        }
+
+        #user-dropdown-container {
+            position: relative; 
+        }
+
+        #user-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.2em;
+            color: white; 
+            padding: 10px; 
+        }
+
+        #user-dropdown-toggle .fa-caret-down {
+            font-size: 0.7em;
+            margin-left: 5px;
+            margin-right: 10px;
+        }
+
+        #dropdown-menu {
+            position: absolute;
+            top: 100%; 
+            right: 0;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            z-index: 1000; 
+            min-width: 150px;
+            padding: 5px 0;
+            border: 1px solid #eee;
+        }
+
+        #dropdown-menu a {
+            color: var(--sidebar-text);
+            padding: 10px 15px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+        }
+
+        #dropdown-menu a i {
+            margin-right: 8px;
+            width: 15px;
+        }
+
+        #dropdown-menu a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+
+        #sidebar {
+            grid-area: sidebar;
+            background-color: var(--sidebar-bg); 
+            color: var(--sidebar-text);
+            border-right: 1px solid #ddd;
+            overflow: hidden;
+            transition: width 0.3s ease;
+            z-index: 10;
+        }
+
+        #sidebar ul {
+            list-style: none;
+            padding: 10px 0;
+        }
+
+        #sidebar ul li a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: var(--sidebar-text);
+            font-size: 1.0em;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+
+        #sidebar ul li a i {
+            margin-right: 10px;
+            width: 15px; 
+        }
+
+        #sidebar ul li:first-child a {
+            background-color: var(--active-link-bg);
+            font-weight: bold;
+        }
+
+        #sidebar ul li a:hover {
+            background-color: #f1f1f1;
+        }
+
+        #main-content {
+            grid-area: main;
+            padding: 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        #main-content h1 {
+            font-size: 2.5em;
+            color: var(--main-heading-color);
+            margin-top: 50px;
+        }
+        #footer {
+            grid-area: footer;
+            background-color: #fff;
+            color: #6c757d;
+            font-size: 0.7em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 1px solid #eee;
+        }

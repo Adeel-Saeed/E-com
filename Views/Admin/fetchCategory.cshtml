@@ -1,0 +1,30 @@
+﻿@model List<Category>
+<div>
+    <h1 class="mt-4 text-center text-uppercase" style="letter-spacing:4px">All Category</h1>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <a href="@Url.Action("addCategory", "Admin")" class="btn btn-success mb-3">Add New Category</a>
+        <table class="table table-bordered table-striped text-center">
+            <thead>
+                <tr>
+                    <th>Category ID</th>
+                    <th>Category Name</th>
+                    <th>Options</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var category in Model)
+                {
+                    <tr>
+                        <td>@category.category_id</td>
+                        <td>@category.category_name</td>
+                        <td>
+                            <a href="@Url.Action("updateCategory", "Admin", new { id = category.category_id })" class="btn btn-primary btn-sm edit-category">Edit</a>
+                            <a href="@Url.Action("deletePermissionCategory", "Admin", new { id = category.category_id })" class="btn btn-danger btn-sm delete-category">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>

@@ -1,0 +1,42 @@
+﻿@model List<Customer>
+<div>
+    <h1 class="mt-4 text-center text-uppercase" style="letter-spacing:4px">All Customer</h1>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-bordered table-striped text-center">
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Customer Name</th>
+                    <th>Customer Phone</th>
+                    <th>Customer Country</th>
+                    <th>Customer City</th>
+                    <th>Customer Address</th>
+                    <th>Options</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var customer in Model)
+                {
+                    <tr>
+                        <td>@customer.customer_id</td>
+                        <td>@customer.customer_name</td>
+                        <td>@customer.customer_phone</td>
+                        <td>@customer.customer_country</td>
+                        <td>@customer.customer_city</td>
+                        <td>@customer.customer_address </td>
+                        <td>
+                            <a href="@Url.Action("customerDetails","Admin",new{id=@customer.customer_id})" class="btn btn-primary">Details</a>
+                            <a href="@Url.Action("updateCustomer", "Admin", new { id = @customer.customer_id })" class="btn btn-warning">Update</a>
+                            <a href="@Url.Action("deletePermission", "Admin", new { id = @customer.customer_id })" class="btn btn-danger">Delete</a>
+                        </td>
+                        @* <td>
+                            <img src="@($"~/customer_image/{customer.customer_image}")" asp-append-version="true" style="width:100px; height:100px" />
+                        </td> *@
+                    </tr>
+               
+                }
+            </tbody>
+        </table>
+    </div>

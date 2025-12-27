@@ -1,0 +1,18 @@
+﻿@model Category;
+<div class="container-fluid px-4">
+    <h1 class="mt-4 text-center text-uppercase" style="letter-spacing:4px">
+        Edit Category
+
+    </h1>
+</div>
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <form method="post">
+            <input type="hidden" value="@Model.category_id" name="category_id" />
+            <input type="text" name="category_name" value="@Model.category_name" class="form-control my-3" placeholder="Enter Category name"/>
+            <input type="submit" value="Update Category" class="form-control btn btn-primary my-3" />
+        </form>
+    </div>
+    <div class="col-md-2"></div>
+</div>

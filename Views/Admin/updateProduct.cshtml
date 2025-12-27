@@ -1,0 +1,44 @@
+﻿@model Product
+
+<div>
+    <h1 class="mt-4 text-center text-uppercase" style="letter-spacing:4px">Edit Product</h1>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <form method="post">
+            <input type="hidden" name="product_id" value="@Model.product_id" />
+
+            <input type="text" placeholder="Enter your Name" name="product_name" class="form-control my-3" value="@Model.product_name" />
+
+            <input type="text" placeholder="Enter your Price" name="product_price" class="form-control my-3" value="@Model.product_price" />
+
+            <input type="text" placeholder="Enter your description" name="product_description" class="form-control my-3" value="@Model.product_description" />
+
+            @Html.Partial("CategoryDropdown", ViewData["category"])
+
+            <input type="hidden" placeholder="Product Image" name="product_image" class="form-control my-3" value="@Model.product_image" />
+
+            <input type="submit" value="Update Product" class="form-control my-3 btn btn-primary" />
+        </form>
+        <form method="post" asp-action="ChangeProductImage" enctype="multipart/form-data">
+            <input type="hidden" name="product_id" value="@Model.product_id" />
+
+            <input type="hidden" placeholder="Enter your Name" name="product_name" class="form-control my-3" value="@Model.product_name" />
+
+            <input type="hidden" placeholder="Enter your Price" name="product_price" class="form-control my-3" value="@Model.product_price" />
+
+            <input type="hidden" placeholder="Enter your description" name="product_description" class="form-control my-3" value="@Model.product_description" />
+
+            <input type="hidden" placeholder="Category ID" name="cat_id" class="form-control my-3" value="@Model.cat_id" />
+
+            <img src="@("~/product_images/"+Model.product_image)" asp-append-version="true" style="height: 250px; width : 250px"/><br />
+
+            <input type="file" name="product_image" class="form-control my-3"  />
+
+            <input type="submit" value="Change Product image" class="form-control my-3 btn btn-primary" />
+        </form>
+    </div>
+    <div class="col-md-2"></div>
+</div> 

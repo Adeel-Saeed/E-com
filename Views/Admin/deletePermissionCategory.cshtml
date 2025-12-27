@@ -1,0 +1,19 @@
+﻿@model Category;
+
+<div>
+    <h1 class="mt-4 text-center text-uppercase text-danger" style="letter-spacing:4px">
+        Are you sure want to delete this Category?
+    </h1>
+</div>
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <ul class="list-group">
+            <li class="list-group-item">Customer ID : @Model.category_id</li>
+            <li class="list-group-item">Customer Name : @Model.category_name</li>
+        </ul>
+        <a href="@Url.Action("deleteCategory", "Admin", new { id = Model.category_id })" class="btn btn-danger my-3">Delete Category</a>
+        <a href="@Url.Action("fetchCategory", "Admin")" class="btn btn-warning my-3">Back to list</a>
+    </div>
+    <div class="col-md-2"></div>
+</div>

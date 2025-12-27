@@ -1,0 +1,49 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="~/css/style.css" />
+</head>
+<body>
+    <div class="bg-visuals">
+        <div class="film-strip"></div>
+        <div class="glow"></div>
+    </div>
+
+    <main class="center-wrap">
+        <section class="login-box" aria-labelledby="loginTitle">
+            <h1 id="loginTitle" class="title">ADMIN LOGIN</h1>
+
+            <form id="loginForm" class="form" method="post">
+                <label class="field">
+                    <span class="label-text">Email address</span>
+                    <input type="email" id="email" placeholder="admin@gmail.com" required
+                    name="adminEmail"/>
+                </label>
+
+                <label class="field">
+                    <span class="label-text">Password</span>
+                    <input type="password" id="password" placeholder="Enter password" required 
+                    name="adminPassword"/>
+                </label>
+
+                <label class="remember">
+                    <input type="checkbox" id="remember" />
+                    <span>Remember password</span>
+                </label>
+
+                <input id="loginBtn" class="btn" type="submit" value="Login"/>
+
+                <p id="msg" class="msg" aria-atomic="true"></p>
+            </form>
+        </section>
+    </main>
+
+    @* <script src="~/js/script.js"></script> *@
+</body>
+</html>

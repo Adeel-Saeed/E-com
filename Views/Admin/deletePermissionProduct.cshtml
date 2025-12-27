@@ -1,0 +1,19 @@
+﻿@model Product
+
+<div class="container-fluid px-4"> 
+    <h1 class="mt-4 text-center text-uppercase text-danger" style="letter-spacing:4px">
+        Are you sure want to delete this Product?
+    </h1>
+</div>
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <ul class="list-group">
+            <li class="list-group-item">Product ID : @Model.product_id</li>
+            <li class="list-group-item">Product Name : @Model.product_name</li>
+        </ul>
+        <a href="@Url.Action("deleteProduct", "Admin", new { id = Model.product_id })" class="btn btn-danger my-3">Delete Product</a>
+        <a href="@Url.Action("fetchProduct", "Admin")" class="btn btn-warning my-3">Back to list</a>
+    </div>
+    <div class="col-md-2"></div>
+</div>
